@@ -1,0 +1,10 @@
+{
+  "page": "ProductPage",
+  "elements": {
+    "ProductHeading": {
+      "description": "The h1 product title on the product detail page",
+      "css": "h1",
+      "xpath": "//h1"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "page": "HomePage",
+  "url": "https://practicesoftwaretesting.com/",
+  "elements": {
+    "CategoryFacetPanel": {
+      "description": "Left sidebar filter panel that contains the category facet checkboxes (Hand Tools > Hammer, etc.)",
+      "id": "filters",
+      "css": "#filters",
+      "xpath": "//div[@id='filters']"
+    },
+    "CategoryHammerOption": {
+      "description": "The exact 'Hammer' checkbox inside the Categories section of the left sidebar filter panel. Not 'Sledgehammer'.",
+      "css": "#filters label:text-is(\"Hammer\") input[type=\"checkbox\"]",
+      "xpath": "//div[@id='filters']//label[normalize-space(.)='Hammer']//input[@type='checkbox']"
+    },
+    "ThorHammerCard": {
+      "description": "The clickable product card/link for the product named 'Thor Hammer' in the product listing",
+      "css": "a.card:has(h5:text-is(\"Thor Hammer\"))",
+      "xpath": "//a[contains(@class,'card')][.//h5[normalize-space(.)='Thor Hammer']]"
+    }
+  }
+}

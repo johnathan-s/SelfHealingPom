@@ -1,0 +1,31 @@
+{
+  "Framework": {
+    "BaseUrl": "https://practicesoftwaretesting.com/",
+    "Browser": "chromium",
+    "Headless": false,
+    "SlowMoMs": 0,
+    "AutoInstallBrowsers": true,
+    "NavigationTimeoutMs": 30000,
+    "ElementResolveTimeoutMs": 8000,
+    "CaptureScreenshotOnError": true,
+    "FailureScreenshotMode": "FullPage",
+
+    "OnElementNotFound": "Fail",
+
+    "PomRootDirectory": "../../../",
+    "Pages": {
+      "HomePage": "PageObjects/HomePage.json",
+      "ProductPage": "PageObjects/ProductPage.json"
+    },
+
+    "Healing": {
+      "Enabled": true,
+      "MaxAttempts": 3,
+      "ValidationTimeoutMs": 1500,
+      "MaxDomChars": 40000,
+      "Model": "muse-glimmer-1.5:latest",
+      "Endpoint": "http://localhost:11434/api/chat",
+      "RequestTimeoutSeconds": 60
+    }
+  }
+}
