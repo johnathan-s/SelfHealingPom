@@ -20,12 +20,15 @@
 
     "Healing": {
       "Enabled": true,
+      "Provider": "Ollama",
       "MaxAttempts": 3,
       "ValidationTimeoutMs": 1500,
       "MaxDomChars": 40000,
       "Model": "muse-glimmer-1.5:latest",
       "Endpoint": "http://localhost:11434/api/chat",
-      "RequestTimeoutSeconds": 60
+      "RequestTimeoutSeconds": 60,
+      "AgentPromptPath": ".github/agents/locator-healer.agent.md",
+      "SkillsPromptPath": ".github/skills/locator-healing/SKILL.md"
     }
   }
 }

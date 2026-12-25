@@ -63,7 +63,7 @@ public sealed class AssemblyHooks
 
         _http = new HttpClient();
         var store = new PomFileStore(root, loggers.CreateLogger("PomFileStore"));
-        var healer = new OllamaElementHealer(_http, () => _monitor.CurrentValue.Healing, loggers.CreateLogger("OllamaElementHealer"));
+        var healer = new AgenticElementHealer(_http, () => _monitor.CurrentValue.Healing, loggers.CreateLogger("AgenticElementHealer"));
         SharedPom = new PomContext(store, healer, () => _monitor.CurrentValue, loggers.CreateLogger("SelfHealingPom"));
 
         Assertions.SetDefaultExpectTimeout(10_000);

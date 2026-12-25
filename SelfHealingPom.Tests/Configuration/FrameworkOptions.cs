@@ -47,6 +47,7 @@ public sealed class FrameworkOptions
 public sealed class HealingOptions
 {
     public bool Enabled { get; set; } = true;
+    public LlmProvider Provider { get; set; } = LlmProvider.Ollama;
 
     /// <summary>The "ralph loop" limit: number of independent, fresh-context AI attempts per broken element.</summary>
     public int MaxAttempts { get; set; } = 3;
@@ -59,5 +60,14 @@ public sealed class HealingOptions
 
     public string Model { get; set; } = "qwen3.8:latest";
     public string Endpoint { get; set; } = "http://localhost:11434/api/chat";
+    public string ApiKeyEnvironmentVariable { get; set; } = "OPENAI_API_KEY";
     public int RequestTimeoutSeconds { get; set; } = 60;
+    public string AgentPromptPath { get; set; } = ".github/agents/locator-healer.agent.md";
+    public string SkillsPromptPath { get; set; } = ".github/skills/locator-healing/SKILL.md";
+}
+
+public enum LlmProvider
+{
+    Ollama,
+    OpenAI
 }

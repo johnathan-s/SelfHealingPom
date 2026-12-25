@@ -35,9 +35,11 @@ POM element highlighted. `FullPage` captures the entire page instead.
 |---|---|
 | `testsettings.json` | All configuration (see below). Reloads on change; env overrides use prefix `PWPOM_` and `__`, e.g. `PWPOM_Framework__Healing__MaxAttempts=5` |
 | `PageObjects/*.json` | One POM file per page: `description` + `id` / `css` / `xpath` / `text` per element |
+| `.github/agents/locator-healer.agent.md` | AI agent persona and response format |
+| `.github/skills/locator-healing/SKILL.md` | Locator matching and selector-writing rules |
 | `Core/PomFileStore.cs` | Shared cache, per-file `SemaphoreSlim`, atomic writes, version stamps, per-element heal lock |
 | `Core/JsonPageBase.cs` | Resolve (id → css → xpath → exact text), report locator match counts and healing steps in MSTest output |
-| `Core/OllamaElementHealer.cs` | One stateless local Ollama chat request per attempt |
+| `Core/AgenticElementHealer.cs` | Microsoft Agent Framework healer: one stateless provider request per attempt |
 | `Hooks/AssemblyHooks.cs` | Loads config, builds shared services, starts one browser (`[AssemblyInitialize]`/`[AssemblyCleanup]`) |
 | `Hooks/PlaywrightTestBase.cs` | Per-test: re-reads config, new isolated context/page, screenshot on failure |
 | `Hooks/TestResultLog.cs` | Routes page-object diagnostics through MSTest `TestContext` to the owning test's TRX output, consolidating identical messages from parallel page lookups |
@@ -58,12 +60,27 @@ POM element highlighted. `FullPage` captures the entire page instead.
 | `Healing.Enabled` / `MaxAttempts` | ralph-loop switch and limit |
 | `Healing.ValidationTimeoutMs` | time an AI suggestion gets to resolve to exactly one element |
 | `Healing.MaxDomChars` | cap on the pruned DOM sent per attempt |
-| `Healing.Model`, `Healing.Endpoint` | Ollama model and chat endpoint. Change `Healing.Model` to any model installed in Ollama. |
+| `Healing.Provider` | LLM provider: `Ollama` or `OpenAI` |
+| `Healing.Model`, `Healing.Endpoint` | Model and provider endpoint |
+| `Healing.ApiKeyEnvironmentVariable` | Environment variable containing the OpenAI API key |
+| `Healing.AgentPromptPath` / `SkillsPromptPath` | Paths to the separate agent persona and healing skills prompt files |
 
 The configured model is sent as the `model` field in every Ollama request. For example, to use another model,
 set `"Model": "llama3.2:latest"` under `Framework.Healing` in `testsettings.json`, or override it with
 `PWPOM_Framework__Healing__Model=llama3.2:latest`. Make sure the model is available locally with
 `ollama pull llama3.2:latest`.
+
+To use OpenAI instead of Ollama:
+
+```json
+"Provider": "OpenAI",
+"Model": "gpt-4.1-mini",
+"Endpoint": "https://api.openai.com/v1",
+"ApiKeyEnvironmentVariable": "OPENAI_API_KEY"
+```
+
+Set the API key in the environment variable named by `ApiKeyEnvironmentVariable`. The key is not stored in
+`testsettings.json`.
 
 For example, to keep unresolved elements failing as usual:
 

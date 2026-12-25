@@ -47,7 +47,7 @@ public class SelfHealingTests : PlaywrightTestBase
             var body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct));
             Assert.AreEqual("custom-ollama-model:latest", body.RootElement.GetProperty("model").GetString());
             Assert.IsFalse(body.RootElement.GetProperty("stream").GetBoolean());
-            Assert.AreEqual("json", body.RootElement.GetProperty("format").GetString());
+            Assert.AreEqual(JsonValueKind.Object, body.RootElement.GetProperty("format").ValueKind);
             Assert.AreEqual(2, body.RootElement.GetProperty("messages").GetArrayLength());
             var messages = body.RootElement.GetProperty("messages");
             StringAssert.Contains(messages[0].GetProperty("content").GetString()!, "parent, and ancestor/sibling context");
@@ -63,13 +63,14 @@ public class SelfHealingTests : PlaywrightTestBase
                     {
                         role = "assistant",
                         content = "{\"id\":\"submit-v2\",\"css\":\"[data-test=submit]\",\"xpath\":null,\"reasoning\":\"stable test id\"}"
-                    }
+                    },
+                    done = true
                 }))
             };
         });
 
         using var http = new HttpClient(handler);
-        var healer = new OllamaElementHealer(
+        var healer = new AgenticElementHealer(
             http,
             () => new HealingOptions { Model = "custom-ollama-model:latest" },
             NullLogger.Instance);

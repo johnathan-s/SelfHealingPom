@@ -11,6 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.29.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
@@ -20,6 +22,7 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
+    <PackageReference Include="OllamaSharp" Version="5.5.7" />
   </ItemGroup>
 
   <!-- PreserveNewest: a healed JSON file in bin/ is newer than the source copy, so a rebuild will NOT overwrite it
@@ -27,6 +30,8 @@
   <ItemGroup>
     <None Update="testsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="PageObjects\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\.github\agents\**\*.agent.md" CopyToOutputDirectory="PreserveNewest" Link=".github\agents\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\.github\skills\**\SKILL.md" CopyToOutputDirectory="PreserveNewest" Link=".github\skills\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
